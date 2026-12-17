@@ -82,3 +82,13 @@ sitio-mantenimiento/
 - Para probar estilos: editar directamente en `src/components/Slat.astro` o `src/pages/index.astro`. Astro HMR actualiza instantáneamente en `http://localhost:4321`.
 - Antes de proponer comandos de consola pesados o lecturas recursivas innecesarias, consultar las líneas exactas indicadas en este documento.
 - Commits se realizan a `main` y push a `origin/main`.
+
+## Revisión de código y QA
+
+Regla del dueño para todo trabajo de código en este repo:
+
+1. Al terminar una tarea de código, la primera revisión la hace Codex (modelo gpt-6.2-sol). Solo revisa código, no hace QA. Recibe solo el diff y los archivos tocados, y no gasta más del 5 % de uso por revisión.
+2. La respuesta de Codex vuelve al agente coordinador (Claude Opus), que hace el chequeo y la revisión final.
+3. Los arreglos que salgan los hace un subagente de Claude Sonnet, no Opus.
+4. El QA va aparte: lo hace un agente de Antigravity (modelo gemini-4-neon-high).
+5. Todo agente usa codebase-memory (indexar el repo y consultar el grafo) para saber qué archivos tocar sin cargar contexto de más.
